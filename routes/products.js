@@ -4,6 +4,7 @@ var router = express.Router();
 let modelProduct = require('../schemas/products')
 let modelInventory = require('../schemas/inventories');
 const { default: mongoose } = require('mongoose');
+let { checkLogin, checkRole } = require('../utils/authHandler.js')
 
 
 /* GET users listing. */
@@ -43,7 +44,7 @@ router.get('/:id', async function (req, res, next) {
   }
 })
 
-router.post('/', async function (req, res, next) {
+router.post('/', checkLogin, checkRole("ADMIN", "MODERATOR"), async function (req, res, next) {
   let session = await mongoose.startSession()
   let transaction = session.startTransaction()
   try {
@@ -74,7 +75,7 @@ router.post('/', async function (req, res, next) {
   }
 })
 //replica set
-router.put('/:id', async function (req, res, next) {
+router.put('/:id', checkLogin, checkRole("ADMIN", "MODERATOR"), async function (req, res, next) {
   let id = req.params.id;
   try {
     let id = req.params.id;
@@ -105,7 +106,7 @@ router.put('/:id', async function (req, res, next) {
     })
   }
 })
-router.delete('/:id', async function (req, res, next) {
+router.delete('/:id', checkLogin, checkRole("ADMIN"), async function (req, res, next) {
   let id = req.params.id;
   try {
     let id = req.params.id;

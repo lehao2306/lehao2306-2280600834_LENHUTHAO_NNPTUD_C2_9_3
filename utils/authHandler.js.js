@@ -25,8 +25,9 @@ module.exports = {
         return async function (req, res, next) {
             let userId = req.userId;
             let user = await userController.FindUserById(userId);
-            let currentRole = user.role.name;
-            if (requiredRole.includes(currentRole)) {
+            let currentRole = user.role.name.toUpperCase();
+            let normalizedRoles = requiredRole.map(r => r.toUpperCase());
+            if (normalizedRoles.includes(currentRole)) {
                 next();
             } else {
                 res.status(403).send({ message: "ban khong co quyen" });
