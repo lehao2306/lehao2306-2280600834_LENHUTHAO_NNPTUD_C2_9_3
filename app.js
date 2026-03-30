@@ -1,9 +1,13 @@
+require('dotenv').config();
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
-let mongoose = require('mongoose')
+const connectDB = require('./configs/database');
+
+// Connect to Database
+connectDB();
 
 
 
@@ -19,10 +23,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-mongoose.connect('mongodb://localhost:27017/NNPTUD-C2');
-mongoose.connection.on('connected', () => {
-  console.log("connected");
-})
+// Routes
 
 app.use('/api/v1/', require('./routes/index'));
 app.use('/api/v1/users', require('./routes/users'));
@@ -33,6 +34,7 @@ app.use('/api/v1/auth', require('./routes/auth'));
 app.use('/api/v1/inventories', require('./routes/inventories'));
 app.use('/api/v1/carts', require('./routes/carts'));
 app.use('/api/v1/upload', require('./routes/upload'));
+app.use('/api/v1/messages', require('./routes/messages'));
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   next(createError(404));
